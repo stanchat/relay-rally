@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay Rally</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">Booth arcade / 01</p>
+      <h1>Relay Rally</h1>
+      <p class="tagline">Two players. Three calls. One clean run.</p>
+    </header>
+
+    <section id="desk" class="panel" aria-labelledby="desk-title">
+      <h2 id="desk-title" tabindex="-1">Ready for the next team?</h2>
+      <p>Coach calls two words. Pilot proposes a gate. Coach confirms or corrects.</p>
+      <ol>
+        <li>Open the coach screen in a separate window on this computer.</li>
+        <li>When the pilot picks a gate, the coach checks the call before you fly through.</li>
+        <li>Clear three calls in 24 seconds, then reset for the next team.</li>
+      </ol>
+      <div class="actions">
+        <a id="coach-link">Open coach screen</a>
+        <button id="split" class="primary" disabled>Start two-player run</button>
+        <button id="shared">Start shared-clue run</button>
+      </div>
+      <p id="connection" role="status">Coach screen closed. Shared-clue mode also works solo.</p>
+    </section>
+
+    <section id="pilot" class="panel" aria-labelledby="pilot-title" hidden>
+      <div class="status-bar">
+        <h2 id="pilot-title" tabindex="-1">Pilot</h2>
+        <p id="timer" role="timer" aria-label="Time remaining">24 seconds</p>
+      </div>
+      <p id="progress" class="eyebrow" tabindex="-1"></p>
+      <p id="pilot-instruction"></p>
+      <p id="pilot-clue" class="clue" role="status" hidden></p>
+      <div class="gates" role="group" aria-label="Gates">
+        <button data-gate="High Ring"><i class="ring" aria-hidden="true"></i>High Ring</button>
+        <button data-gate="High Kite"><i class="kite" aria-hidden="true"></i>High Kite</button>
+        <button data-gate="Low Ring"><i class="ring" aria-hidden="true"></i>Low Ring</button>
+        <button data-gate="Low Kite"><i class="kite" aria-hidden="true"></i>Low Kite</button>
+      </div>
+      <p id="feedback" role="status" tabindex="-1"></p>
+      <div class="actions">
+        <a id="coach-rejoin" hidden>Reopen coach screen</a>
+        <button id="cancel">Reset run</button>
+      </div>
+    </section>
+
+    <section id="result" class="panel" aria-labelledby="result-title" hidden>
+      <p class="eyebrow">Run report</p>
+      <h2 id="result-title" tabindex="-1"></h2>
+      <p id="score" class="clue"></p>
+    <p id="summary"></p>
+      <p id="coach-summary" hidden></p>
+      <button id="next" class="primary">Reset for next team</button>
+    </section>
+
+    <section id="coach" class="panel" aria-labelledby="coach-title" hidden>
+      <h2 id="coach-title">Coach</h2>
+      <p>Say the two words below, then check the pilot’s proposal.</p>
+      <div role="status">
+        <p id="coach-message" class="eyebrow" tabindex="-1">Waiting for pilot…</p>
+        <p id="coach-clue" class="clue" hidden></p>
+        <p id="coach-proposal" hidden></p>
+      </div>
+      <div id="coach-actions" class="actions" hidden>
+        <button id="coach-confirm" class="primary">Confirm gate</button>
+        <button id="coach-correct" class="primary">Send correction</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
